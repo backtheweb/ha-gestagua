@@ -173,7 +173,7 @@ Integración no oficial para traer a Home Assistant el consumo de agua **hora a 
 3. *Ajustes → Dispositivos y servicios → Añadir integración → Gestagua Bluesphere* → usuario (DNI) y contraseña de Bluesphere.
 4. Opcional: tablero de Energía → Agua → *Gestagua &lt;contrato&gt;*.
 
-Los datos llegan con **un día de retraso**.
+Los datos llegan con **un día de retraso**. Esta versión **no lee las facturas ni calcula el coste**; está previsto para una segunda fase.
 
 ---
 
