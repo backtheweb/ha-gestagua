@@ -8,12 +8,15 @@ Integració **no oficial** que porta a Home Assistant el consum d'aigua **hora a
 
 ## Què fa
 
+- Llegeix **automàticament** el consum del comptador cada 3 hores, sense que hagis de fer res.
 - Importa el consum **hora a hora** com a estadística de llarga durada (`gestagua:water_<contracte>`, en m³), que pots fer servir al **tauler d'Energia → Aigua**.
 - Recupera l'**històric** la primera vegada (per defecte, 365 dies).
 - Crea sensors de consum d'ahir, consum nocturn, consum horari mínim, últims 7 dies, darrera lectura i alarmes del comptador.
 - Té un sensor de **possible fuita** que s'encén si el comptador té una alarma de fuita activa o si ahir l'aigua no es va aturar en cap hora.
 
 ⚠️ **Les dades arriben amb un dia de retard.** És com funciona la plataforma: avui veuràs el consum d'ahir.
+
+ℹ️ **Aquesta versió no llegeix les factures ni calcula el cost en euros.** Només fa servir la telelectura del comptador. El cost està previst per a una segona fase (vegeu el [full de ruta](#full-de-ruta)).
 
 ---
 
@@ -173,6 +176,16 @@ Integración no oficial para traer a Home Assistant el consumo de agua **hora a 
 Los datos llegan con **un día de retraso**.
 
 ---
+
+## Full de ruta
+
+**Fase 1 (aquesta versió, v0.1):** consum per hores automàtic, sensors del dia anterior, alarmes del comptador i avís de possible fuita.
+
+**Fase 2 (prevista):** cost en euros a partir de les factures, per al tauler d'Energia, i comparació entre els m³ facturats i els de la telelectura. S'estudiaran dues vies:
+- Llegir les factures automàticament des de Bluesphere, un cop cada trimestre, quan n'arribi una de nova.
+- Importar la factura en PDF manualment amb un script.
+
+**Més endavant:** lectura directa del comptador en temps real (wM-Bus), si s'aconsegueix la clau del comptador.
 
 ## Per a desenvolupadors
 
