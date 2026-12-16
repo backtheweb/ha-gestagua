@@ -1,6 +1,6 @@
 # Gestagua Bluesphere per a Home Assistant
 
-[![Marketplace / HACS Custom](https://img.shields.io/badge/Marketplace%20%2F%20HACS-Custom-41BDF5.svg)](https://experimental.hacs.xyz/docs/marketplace/)
+[![Obre el repositori al Mercat de Home Assistant](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=backtheweb&repository=ha-gestagua&category=integration)
 
 Integració **no oficial** que porta a Home Assistant el consum d'aigua **hora a hora** dels comptadors intel·ligents gestionats per **Gestagua**. Són les mateixes dades que veus a l'oficina virtual [Bluesphere](https://bluesphereov.gestagua.es), a l'apartat *Contador Inteligente*. També inclou un **avís de possibles fuites**, a partir de les alarmes del mateix comptador i del consum nocturn.
 
@@ -19,8 +19,8 @@ Integració **no oficial** que porta a Home Assistant el consum d'aigua **hora a
 
 ## Què necessites
 
-- **Home Assistant** 2025.11 o més nou.
-- Des de Home Assistant **2026.11**, el **Mercat** (*Marketplace*, l'antic HACS) ja ve integrat i no cal instal·lar res. Amb versions anteriors, necessites **HACS**: <https://hacs.xyz/docs/use/>.
+- **Home Assistant 2026.11** o més nou, que ja porta el **Mercat** (*Marketplace*) integrat. No cal instal·lar res més.
+- Per connectar repositoris personalitzats, el Mercat et demanarà que hi **vinculis un compte de GitHub** (només el primer cop).
 - Un **compte a l'oficina virtual Bluesphere**: <https://bluesphereov.gestagua.es>.
 - Que el teu comptador sigui **intel·ligent**: a Bluesphere ha d'aparèixer l'apartat **"Contador Inteligente"**.
 
@@ -41,11 +41,13 @@ Integració **no oficial** que porta a Home Assistant el consum d'aigua **hora a
 
 ### Opció A · Amb el Mercat (recomanada)
 
-1. A Home Assistant, ves a **Configuració → Mercat** (*Marketplace*). Amb versions anteriors a la 2026.11, obre **HACS** al menú lateral.
-2. Clica els tres punts **⋮** (a dalt a la dreta) → **Repositoris personalitzats**.
-3. Enganxa l'URL del repositori: `https://github.com/backtheweb/ha-gestagua`
-4. A **Tipus**, tria **Integració** i clica **Afegeix**.
-5. Busca **Gestagua Bluesphere** i clica **Descarrega**.
+La via més ràpida és clicar el botó **Obre el repositori al Mercat** de dalt de tot d'aquesta pàgina. Si no, fes-ho a mà:
+
+1. A Home Assistant, ves a **Configuració → Mercat** (*Marketplace*).
+2. A dalt a la dreta, clica **Afegeix des d'un enllaç** (*Add from link*).
+3. A **Enllaç de GitHub**, enganxa `https://github.com/backtheweb/ha-gestagua` (o `backtheweb/ha-gestagua`). Si et demana el **Tipus**, tria **Integració**.
+4. Clica **Afegeix**.
+5. Obre **Gestagua Bluesphere** i clica **Descarrega**.
 6. **Reinicia Home Assistant**: *Configuració → ⋮ → Reinicia Home Assistant*. Ha de ser un reinici complet; el reinici ràpid no serveix.
 
 ### Opció B · Manual
@@ -164,7 +166,7 @@ mode: single
 Integración no oficial para traer a Home Assistant el consumo de agua **hora a hora** de los contadores inteligentes gestionados por **Gestagua** (oficina virtual Bluesphere), con aviso de **posible fuga**.
 
 1. Crea una cuenta en <https://bluesphereov.gestagua.es> (DNI y número de contrato de la factura). No actives la verificación en dos pasos.
-2. Instala la integración: *Ajustes → Mercado* (o HACS antes de la 2026.11) → ⋮ → *Repositorios personalizados* → `https://github.com/backtheweb/ha-gestagua` (tipo *Integración*) → descarga **Gestagua Bluesphere** → reinicio completo de Home Assistant.
+2. Instala la integración (Home Assistant 2026.11 o posterior): *Ajustes → Mercado* → *Añadir desde enlace* (*Add from link*) → `https://github.com/backtheweb/ha-gestagua` (tipo *Integración*) → descarga **Gestagua Bluesphere** → reinicio completo de Home Assistant.
 3. *Ajustes → Dispositivos y servicios → Añadir integración → Gestagua Bluesphere* → usuario (DNI) y contraseña de Bluesphere.
 4. Opcional: tablero de Energía → Agua → *Gestagua &lt;contrato&gt;*.
 
