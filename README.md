@@ -1,6 +1,6 @@
-<img src="custom_components/gestagua/brand/icon@2x.png" alt="" width="112" align="right">
+# <img src="custom_components/gestagua/brand/icon@2x.png" alt="" width="40" height="40"> Gestagua Bluesphere per a Home Assistant
 
-# Gestagua Bluesphere per a Home Assistant
+![Comptador d'aigua intel·ligent connectat a Home Assistant](docs/hero.webp)
 
 Integració **no oficial** que porta a Home Assistant el consum d'aigua **hora a hora** dels comptadors intel·ligents gestionats per **Gestagua**. Són les mateixes dades que veus a l'oficina virtual [Bluesphere](https://bluesphereov.gestagua.es), a l'apartat *Contador Inteligente*. També inclou un **avís de possibles fuites**, a partir de les alarmes del mateix comptador i del consum nocturn.
 
