@@ -1,0 +1,81 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Gestagua Bluesphere",
+        "description": "Fes servir el mateix usuari (DNI) i contrasenya que a l'oficina virtual Bluesphere (bluesphereov.gestagua.es). No és compatible amb la verificació en dos passos.",
+        "data": {
+          "username": "Usuari o DNI",
+          "password": "Contrasenya",
+          "backfill_days": "Dies d'històric a importar"
+        }
+      },
+      "contract": {
+        "title": "Tria el contracte",
+        "data": {
+          "contract": "Contracte"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Contrasenya canviada",
+        "data": {
+          "password": "Contrasenya"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Usuari o contrasenya incorrectes",
+      "cannot_connect": "No es pot connectar amb Gestagua",
+      "otp_not_supported": "El compte té la verificació en dos passos activada; desactiva-la a Bluesphere per fer servir aquesta integració"
+    },
+    "abort": {
+      "already_configured": "Aquest contracte ja està configurat",
+      "no_contracts": "No s'han trobat contractes en aquest compte",
+      "no_telereading": "Cap dels teus contractes té comptador intel·ligent amb telelectura",
+      "reauth_successful": "Contrasenya actualitzada"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opcions",
+        "data": {
+          "leak_threshold": "Llindar de possible fuita"
+        },
+        "data_description": {
+          "leak_threshold": "S'activa quan totes les hores d'ahir van gastar com a mínim aquesta quantitat d'aigua (L/h)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "yesterday_consumption": {
+        "name": "Consum d'ahir"
+      },
+      "yesterday_night_consumption": {
+        "name": "Consum nocturn d'ahir (00-06h)"
+      },
+      "yesterday_min_hourly": {
+        "name": "Consum horari mínim d'ahir"
+      },
+      "last_7_days_consumption": {
+        "name": "Consum dels últims 7 dies"
+      },
+      "last_reading": {
+        "name": "Darrera telelectura"
+      },
+      "active_alarms": {
+        "name": "Alarmes actives"
+      },
+      "last_meter_alarm": {
+        "name": "Darrera alarma del comptador"
+      }
+    },
+    "binary_sensor": {
+      "possible_leak": {
+        "name": "Possible fuita"
+      }
+    }
+  }
+}

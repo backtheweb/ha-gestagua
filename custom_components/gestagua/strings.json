@@ -1,0 +1,81 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Gestagua Bluesphere",
+        "description": "Use the same user (ID number) and password as the Bluesphere virtual office (bluesphereov.gestagua.es). Two-factor authentication is not supported.",
+        "data": {
+          "username": "User or ID number",
+          "password": "Password",
+          "backfill_days": "Days of history to import"
+        }
+      },
+      "contract": {
+        "title": "Choose the contract",
+        "data": {
+          "contract": "Contract"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Password changed",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid user or password",
+      "cannot_connect": "Cannot connect to Gestagua",
+      "otp_not_supported": "The account has two-factor authentication enabled; disable it in Bluesphere to use this integration"
+    },
+    "abort": {
+      "already_configured": "This contract is already configured",
+      "no_contracts": "No contracts found for this account",
+      "no_telereading": "None of your contracts has a smart meter with telereading",
+      "reauth_successful": "Password updated"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "data": {
+          "leak_threshold": "Possible leak threshold"
+        },
+        "data_description": {
+          "leak_threshold": "Turns on when every hour of yesterday used at least this much water (L/h)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "yesterday_consumption": {
+        "name": "Consumption yesterday"
+      },
+      "yesterday_night_consumption": {
+        "name": "Night consumption yesterday (00-06h)"
+      },
+      "yesterday_min_hourly": {
+        "name": "Lowest hourly consumption yesterday"
+      },
+      "last_7_days_consumption": {
+        "name": "Consumption last 7 days"
+      },
+      "last_reading": {
+        "name": "Last telereading"
+      },
+      "active_alarms": {
+        "name": "Active alarms"
+      },
+      "last_meter_alarm": {
+        "name": "Last meter alarm"
+      }
+    },
+    "binary_sensor": {
+      "possible_leak": {
+        "name": "Possible leak"
+      }
+    }
+  }
+}
