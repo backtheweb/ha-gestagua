@@ -1,4 +1,4 @@
-"""Sensors with yesterday's consumption summary (telereadings arrive one day late)."""
+"""Sensors with the consumption summary of the last complete day (telereadings arrive a day late)."""
 from __future__ import annotations
 
 from collections.abc import Callable

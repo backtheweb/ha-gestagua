@@ -52,6 +52,7 @@ class GestaguaData:
 
     supply_type: SupplyType
     last_reading: datetime | None = None
+    # Last local day whose readings have all arrived (usually yesterday, from late morning on).
     yesterday: DaySummary | None = None
     last_7_days_l: float | None = None
     alarms: list[dict[str, Any]] = field(default_factory=list)
@@ -90,6 +91,8 @@ class GestaguaCoordinator(DataUpdateCoordinator[GestaguaData]):
         self.backfill_days = backfill_days
         self.statistic_id = statistic_id_for(contract)
         self._supply_type: SupplyType | None = None
+        self._alarms: list[dict[str, Any]] = []
+        self._meter_alarms: list[MeterAlarm] = []
 
     async def _async_update_data(self) -> GestaguaData:
         try:
@@ -97,17 +100,24 @@ class GestaguaCoordinator(DataUpdateCoordinator[GestaguaData]):
                 self._supply_type = await self.client.async_get_supply_type(self.contract)
             readings = await self._async_import_statistics()
             summary_readings = await self._async_recent_readings(readings)
-            alarms = await self.client.async_get_alarms(self.contract)
-            meter_alarms = await self.client.async_get_meter_alarms(
-                self.contract, dt_util.now() - timedelta(days=90), dt_util.now()
-            )
         except GestaguaAuthError as err:
             raise ConfigEntryAuthFailed(str(err)) from err
         except GestaguaError as err:
             raise UpdateFailed(str(err)) from err
 
-        data = self._summarise(summary_readings, alarms)
-        data.meter_alarms = meter_alarms
+        # Alarms are secondary: if they fail, keep the last ones instead of losing the readings just fetched.
+        try:
+            self._alarms = await self.client.async_get_alarms(self.contract)
+            self._meter_alarms = await self.client.async_get_meter_alarms(
+                self.contract, dt_util.now() - timedelta(days=90), dt_util.now()
+            )
+        except GestaguaAuthError as err:
+            raise ConfigEntryAuthFailed(str(err)) from err
+        except GestaguaError as err:
+            _LOGGER.warning("Could not update the alarms of %s, keeping the previous ones: %s", self.contract.number, err)
+
+        data = self._summarise(summary_readings, self._alarms)
+        data.meter_alarms = self._meter_alarms
         return data
 
     # ------------------------------------------------------------------ helpers
@@ -166,9 +176,11 @@ class GestaguaCoordinator(DataUpdateCoordinator[GestaguaData]):
             base_sum = 0.0
 
         window_start = dt_util.as_utc(window_start).replace(minute=0, second=0, microsecond=0)
-        readings = [r for r in await self._async_fetch(window_start, now) if r.start >= window_start]
+        # Fetch at least the days the sensors summarise, so a second request is not needed.
+        fetched = await self._async_fetch(min(window_start, self._summary_start()), now)
+        readings = [r for r in fetched if r.start >= window_start]
         if not readings:
-            return []
+            return fetched
 
         hourly: dict[datetime, float] = defaultdict(float)
         for reading in readings:
@@ -195,14 +207,35 @@ class GestaguaCoordinator(DataUpdateCoordinator[GestaguaData]):
 
         async_add_external_statistics(self.hass, StatisticMetaData(**metadata), statistics)
         _LOGGER.debug("Imported %d hourly statistics for %s", len(statistics), self.statistic_id)
-        return readings
+        return fetched
+
+    @staticmethod
+    def _summary_start() -> datetime:
+        """Start of the readings the sensors need: the last 9 local days."""
+        return dt_util.as_utc(dt_util.start_of_local_day(dt_util.now() - timedelta(days=9)))
 
     async def _async_recent_readings(self, fetched: list[Reading]) -> list[Reading]:
-        """Readings of the last 8 local days, reusing what was just fetched when possible."""
-        since = dt_util.as_utc(dt_util.start_of_local_day(dt_util.now() - timedelta(days=8)))
+        """Readings of the last 9 local days, reusing what was just fetched when possible."""
+        since = self._summary_start()
         if fetched and fetched[0].start <= since:
             return [r for r in fetched if r.start >= since]
         return await self._async_fetch(since, dt_util.now())
+
+    @staticmethod
+    def _last_complete_day(by_day: dict[date, list[tuple[int, float]]], last_reading: datetime, today: date) -> date | None:
+        """Most recent past day whose readings have all arrived.
+
+        The meter uploads once a day, late in the morning: the readings of the previous afternoon
+        can arrive hours after those of today's early morning. A day is complete when it has its
+        23:00 reading, or when the readings have moved on a whole day past it (nothing more will come).
+        """
+        for day in sorted((d for d in by_day if d < today), reverse=True):
+            if any(hour == 23 for hour, _ in by_day[day]):
+                return day
+            day_end = dt_util.start_of_local_day(day + timedelta(days=1))
+            if last_reading >= day_end + timedelta(days=1):
+                return day
+        return None
 
     def _summarise(self, readings: list[Reading], alarms: list[dict[str, Any]]) -> GestaguaData:
         assert self._supply_type is not None
@@ -217,8 +250,8 @@ class GestaguaCoordinator(DataUpdateCoordinator[GestaguaData]):
             by_day[local.date()].append((local.hour, reading.volume_m3 * 1000))
 
         today = dt_util.now().date()
-        yesterday = today - timedelta(days=1)
-        if yesterday in by_day:
+        yesterday = self._last_complete_day(by_day, readings[-1].start, today)
+        if yesterday is not None:
             values = by_day[yesterday]
             data.yesterday = DaySummary(
                 day=yesterday,
@@ -227,7 +260,9 @@ class GestaguaCoordinator(DataUpdateCoordinator[GestaguaData]):
                 min_hour_l=round(min(v for _, v in values), 1),
                 hours_with_data=len(values),
             )
-        week = [today - timedelta(days=i) for i in range(1, 8)]
+        if yesterday is None:
+            return data
+        week = [yesterday - timedelta(days=i) for i in range(7)]
         if any(d in by_day for d in week):
             data.last_7_days_l = round(sum(v for d in week for _, v in by_day.get(d, [])), 1)
         return data

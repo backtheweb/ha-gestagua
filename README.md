@@ -14,7 +14,7 @@ Integració **no oficial** que porta a Home Assistant el consum d'aigua **hora a
 - Crea sensors de consum d'ahir, consum nocturn, consum horari mínim, últims 7 dies, darrera lectura i alarmes del comptador.
 - Té un sensor de **possible fuita** que s'encén si el comptador té una alarma de fuita activa o si ahir l'aigua no es va aturar en cap hora.
 
-⚠️ **Les dades arriben amb un dia de retard.** És com funciona la plataforma: avui veuràs el consum d'ahir.
+⚠️ **Les dades arriben amb retard.** El comptador envia les lectures un cop al dia, a mig matí: fins aleshores no hi ha el consum de la tarda d'ahir. Els sensors d'"ahir" mostren sempre l'**últim dia complet** (l'atribut `date` indica quin és): fins que no arriben les dades, el del dia abans.
 
 ℹ️ **Aquesta versió no llegeix les factures ni calcula el cost en euros.** Només fa servir la telelectura del comptador. El cost està previst per a una segona fase (vegeu el [full de ruta](#full-de-ruta)).
 
@@ -75,7 +75,7 @@ En uns segons apareixerà el dispositiu **Water meter &lt;número de comptador&g
 | Darrera alarma del comptador | L'última alarma i l'historial dels últims 90 dies |
 | **Possible fuita** | S'encén si el comptador té una alarma de fuita activa, o si ahir no hi va haver cap hora per sota del llindar |
 
-> ℹ️ **Les dades arriben amb un dia de retard.** És com funciona la plataforma: avui veuràs el consum d'ahir. Per veure tendències i fuites ja va bé.
+> ℹ️ **Les dades arriben amb retard.** Ahir es completa cap al migdia d'avui; fins aleshores, els sensors d'"ahir" mostren l'últim dia complet (mira l'atribut `date`). Per veure tendències i fuites ja va bé.
 
 ---
 
@@ -86,7 +86,7 @@ En uns segons apareixerà el dispositiu **Water meter &lt;número de comptador&g
 3. A *Consum d'aigua*, tria **Gestagua &lt;número de contracte&gt;**.
 4. Desa.
 
-Al tauler d'Energia, pestanya **Aigua**, veuràs el consum per hores, dies, mesos i anys. Recorda que les dades d'avui encara no hi seran.
+Al tauler d'Energia, pestanya **Aigua**, veuràs el consum per hores, dies, mesos i anys. Les dades d'avui hi apareixen a partir de mig matí, i només fins a primera hora: la resta arriba l'endemà.
 
 ---
 
